@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -15,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.andrii.booktracker.model.Book
+import com.andrii.booktracker.ui.components.BookImageDemo
 
 @Composable
 fun BookDetailsScreen(
@@ -58,7 +60,7 @@ fun BookDetailsScreen(
         book.description?.let {
             Text(
                 it,
-                maxLines = 10,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -82,5 +84,9 @@ fun BookDetailsScreen(
                 }
             )
         }
+
+        BookImageDemo(
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
